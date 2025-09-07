@@ -4,8 +4,6 @@ import { View, Text, Button, StyleSheet } from 'react-native';
 export default function CounterApp({ bgColor }) {
   const [count, setCount] = useState(0);
 
-  const textColor = bgColor === '#f5f5f5' ? '#000' : '#a4c8d5'; 
-
   return (
     <View style={styles.container}>
       <Text style={[styles.title, { color: 'black' }]}>Counter App</Text>
@@ -30,7 +28,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   title: {
-    fontSize: 22,
+    fontSize: 30,
     marginBottom: 10,
   },
   count: {
