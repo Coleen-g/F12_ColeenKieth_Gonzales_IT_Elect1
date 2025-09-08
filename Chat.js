@@ -27,7 +27,7 @@ const MyFlatList = ({ messages }) => {
   );
 };
 
-export default function App() {
+export default function Chat() {
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState('');
   const nextId = useRef(1);
