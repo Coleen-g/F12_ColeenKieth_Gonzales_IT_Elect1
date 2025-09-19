@@ -75,13 +75,13 @@ export default function Chat() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: 'gray', // 👈 light gray background
   },
   innerContainer: {
     flex: 1,
   },
   messageBubble: {
-    backgroundColor: '#0078fe',
+    backgroundColor: '#4CAF50',
     padding: 10,
     marginVertical: 4,
     marginHorizontal: 12,
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderTopWidth: 1,
     borderColor: '#ddd',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#e0e0e0', // 👈 gray for input area
   },
   textInput: {
     flex: 1,
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   sendButton: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#0078fe',
+    backgroundColor: '#4CAF50', // 👈 gray button
     borderRadius: 20,
     paddingHorizontal: 16,
     marginLeft: 8,
