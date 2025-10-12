@@ -1,1 +1,211 @@
-This is my first commit file.
+import React, { useState } from "react";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import Chat from "./Chat";
+import Comment from "./Comment";
+
+export default function App() {
+  const [screen, setScreen] = useState("home"); // home, chat, comment
+
+  return (
+    <View style={{ flex: 1 }}>
+      {screen === "home" && (
+        <View style={styles.center}>
+          <TouchableOpacity
+            style={styles.button}
+            activeOpacity={0.7} // gives press/hover-like effect
+            onPress={() => setScreen("chat")}
+          >
+            <Text style={styles.buttonText}>Go to Chat</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.button, { marginTop: 20 }]}
+            activeOpacity={0.7}
+            onPress={() => setScreen("comment")}
+          >
+            <Text style={styles.buttonText}>Go to Comment</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {screen === "chat" && (
+        <View style={{ flex: 1 }}>
+          <Chat />
+          <TouchableOpacity
+            style={[styles.button, { margin: 20 }]}
+            activeOpacity={0.7}
+            onPress={() => setScreen("home")}
+          >
+            <Text style={styles.buttonText}>Back to Home</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {screen === "comment" && (
+        <View style={{ flex: 1 }}>
+          <Comment />
+          <TouchableOpacity
+            style={[styles.button, { margin: 20 }]}
+            activeOpacity={0.7}
+            onPress={() => setScreen("home")}
+          >
+            <Text style={styles.buttonText}>Back to Home</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: 'gray',
+  },
+  button: {
+    backgroundColor: "#4CAF50",
+    paddingVertical: 12,
+    paddingHorizontal: 25,
+    borderRadius: 10, // rounded corners
+    elevation: 3, // shadow (Android)
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+});
+
+
+
+
+import React, { useState, useRef } from 'react';
+import {
+  SafeAreaView,
+  View,
+  TextInput,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+
+// Custom FlatList component to display messages
+const MyFlatList = ({ messages }) => {
+  return (
+    <FlatList
+      data={messages}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => (
+        <View style={styles.messageBubble}>
+          <Text style={styles.messageText}>{item.text}</Text>
+        </View>
+      )}
+      inverted
+    />
+  );
+};
+
+export default function Chat() {
+  const [messages, setMessages] = useState([]);
+  const [inputText, setInputText] = useState('');
+  const nextId = useRef(1);
+
+  const sendMessage = () => {
+    if (inputText.trim() === '') return;
+
+    const newMessage = {
+      id: nextId.current,
+      text: inputText.trim(),
+    };
+    nextId.current += 1;
+
+    setMessages((prevMessages) => [newMessage, ...prevMessages]);
+    setInputText('');
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        style={styles.innerContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'} // 👈 important
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0} // adjust offset
+      >
+        <MyFlatList messages={messages} />
+
+        {/* Input area */}
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Type a message"
+            value={inputText}
+            onChangeText={setInputText}
+            multiline
+          />
+          <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
+            <Text style={styles.sendButtonText}>Send</Text>
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: 'gray', // 👈 light gray background
+  },
+  innerContainer: {
+    flex: 1,
+  },
+  messageBubble: {
+    backgroundColor: '#4CAF50',
+    padding: 10,
+    marginVertical: 4,
+    marginHorizontal: 12,
+    borderRadius: 12,
+    alignSelf: 'flex-start',
+    maxWidth: '80%',
+  },
+  messageText: {
+    color: '#fff',
+    fontSize: 16,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderTopWidth: 1,
+    borderColor: '#ddd',
+    backgroundColor: '#e0e0e0', // 👈 gray for input area
+  },
+  textInput: {
+    flex: 1,
+    maxHeight: 100,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: '#ccc',
+  },
+  sendButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#4CAF50', // 👈 gray button
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    marginLeft: 8,
+  },
+  sendButtonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+});
